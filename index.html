@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BU E-Ticketing Portal – Bugema University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="abdi.css">
+</head>
+<body>
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <img src="data:image/jpeg;base64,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" alt="Bugema University" class="nav-logo">
+      <div class="nav-brand-text">
+        <span class="brand-main">BU E-Ticketing</span>
+        <span class="brand-sub">Bugema University</span>
+      </div>
+    </div>
+    <div id="hamburger" class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="active"> Home</a></li>
+      <li><a href="#" data-page="about"> About</a></li>
+      <li><a href="#" data-page="events"> Events</a></li>
+      <li><a href="#" data-page="student">👤 My Account</a></li>
+      <li><a href="#" data-page="admin">⚙️ Admin</a></li>
+      <li><a href="#" id="navLoginBtn" class="btn-nav-login" data-page="login" onclick="if(!store.currentUser){openAuthModal();return false;}">🔐 Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ========== PAGES WRAPPER ========== -->
+<div id="pages">
+
+<!-- ======== HOME PAGE ======== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge"><span class="badge-dot"></span>Now Live – Registration Open</div>
+        <h1 class="hero-title">Welcome to <span class="highlight">BU E-Ticketing</span> Portal</h1>
+        <p class="hero-subtitle">Register for academic and non-academic events seamlessly. Your campus life, digitized.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="document.getElementById('events-section').scrollIntoView({behavior:'smooth'})">🗓️ Explore Events</button>
+          <button class="btn-outline" onclick="openAuthModal()">🔐 Login / Register</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="stat-number" id="homeEventCount">7</div><div class="stat-label">Active Events</div></div>
+          <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">Categories</div></div>
+          <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Free Events</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-icon">🎓</div>
+          <div class="hero-card-text"><strong>Academic Events</strong><span>Seminars, Workshops, Field Trips</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🎉</div>
+          <div class="hero-card-text"><strong>Non-Academic Events</strong><span>Gala, Parties, Entertainment – FREE</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">✅</div>
+          <div class="hero-card-text"><strong>Easy Registration</strong><span>Apply & track your status online</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS SECTION -->
+  <section class="section" id="events-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">📅 Upcoming Events</div>
+        <h2 class="section-title">Discover & Register for Events</h2>
+        <p class="section-desc">From academic seminars to cultural galas — find events that enrich your campus experience.</p>
+      </div>
+      <div class="events-tabs">
+        <button class="tab-btn active" data-cat="all">🔍 All Events</button>
+        <button class="tab-btn" data-cat="academic">🎓 Academic</button>
+        <button class="tab-btn" data-cat="non-academic">🎊 Non-Academic</button>
+      </div>
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Purpose</div>
+        <h2 class="section-title">Mission & Vision</h2>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card mission">
+          <div class="mv-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>Provide a seamless and digital way for students to register and attend university events. We strive to make event participation accessible, transparent, and efficient for every student at Bugema University.</p>
+        </div>
+        <div class="mv-card vision">
+          <div class="mv-icon">🌟</div>
+          <h3>Our Vision</h3>
+          <p>Become the leading campus event management platform that enhances student engagement, fosters community, and supports the holistic development of every student through meaningful experiences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section" id="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">📬 Get in Touch</div>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-desc">Have a question or need support? We're here to help.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Reach Out to Us</h3>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text"><strong>Email</strong><span>events@bugema.ac.ug</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text"><strong>Phone</strong><span>+256 414 563 xxx</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text"><strong>Location</strong><span>Bugema, Wakiso District, Uganda</span></div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div class="contact-item-text"><strong>Office Hours</strong><span>Mon–Fri: 8:00 AM – 5:00 PM</span></div>
+            </div>
+          </div>
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:20px;border-left:4px solid var(--gold);">
+            <p style="font-size:0.87rem;color:var(--gray-dark);">💡 <strong>Quick Tip:</strong> For faster support, include your student ID number and the event name in your message.</p>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="font-family:var(--font-heading);font-size:1.2rem;color:var(--navy);margin-bottom:20px;">Send a Message</h3>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+              <div class="form-group"><label>Email Address</label><input type="email" placeholder="your@email.com" required></div>
+            </div>
+            <div class="form-group"><label>Subject</label><input type="text" placeholder="What is this about?" required></div>
+            <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..." required></textarea></div>
+            <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">📤 Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home page -->
+
+
+<!-- ======== ABOUT PAGE ======== -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-hero-content">
+      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);">About the Platform</div>
+      <h1>BU E-Ticketing Portal</h1>
+      <p>A modern, digital solution for managing student event registrations at Bugema University — built for accessibility, efficiency, and community.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;" class="about-grid">
+        <div>
+          <div class="section-tag">What We Do</div>
+          <h2 class="section-title" style="text-align:left;">A Smarter Way to Manage Campus Events</h2>
+          <p style="color:var(--gray-dark);margin-bottom:16px;">The BU E-Ticketing Portal is Bugema University's official digital platform for student event registration and management. It replaces manual, paper-based processes with a streamlined online system accessible from any device.</p>
+          <p style="color:var(--gray-dark);margin-bottom:16px;">Students can browse upcoming events, apply for participation, and track their registration status in real time. Administrators can manage events, approve or reject applications, and gain insights through a centralized dashboard.</p>
+          <p style="color:var(--gray-dark);">Whether it's an academic seminar, a research workshop, a cultural gala, or a freshers' party — the portal handles it all, ensuring every student can engage with campus life without the hassle.</p>
+        </div>
+        <div style="background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:var(--radius);padding:36px;text-align:center;">
+          <img src="data:image/jpeg;base64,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" alt="Bugema University" style="width:100px;height:100px;border-radius:50%;border:4px solid var(--gold);margin:0 auto 20px;">
+          <h3 style="font-family:var(--font-heading);color:white;font-size:1.3rem;margin-bottom:8px;">Bugema University</h3>
+          <p style="color:rgba(255,255,255,0.65);font-size:0.88rem;margin-bottom:20px;">Excellence in Service — Est. 1948</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div style="background:rgba(255,255,255,0.08);border-radius:var(--radius-sm);padding:14px;">
+              <div style="font-family:var(--font-heading);font-size:1.6rem;color:var(--gold-light);font-weight:800;">7+</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.05em;">Active Events</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:var(--radius-sm);padding:14px;">
+              <div style="font-family:var(--font-heading);font-size:1.6rem;color:var(--gold-light);font-weight:800;">2</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.05em;">Categories</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Why Use the Portal</div>
+        <h2 class="section-title">Benefits for Students & University</h2>
+        <p class="section-desc">Designed with the needs of every stakeholder in mind — from first-year students to senior administrators.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card"><div class="benefit-icon">⚡</div><h4>Fast Registration</h4><p>Register for any event in under 60 seconds — no queues, no paperwork, no confusion.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">📱</div><h4>Mobile Friendly</h4><p>Access the portal from your smartphone, tablet, or laptop — anywhere, anytime.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🔍</div><h4>Track Your Status</h4><p>Know instantly whether your registration is pending, approved, or rejected — in real time.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🛡️</div><h4>Secure & Private</h4><p>Your data is protected. Only admins can view registration details — never shared publicly.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">📊</div><h4>Admin Insights</h4><p>University staff get a clear view of all registrations, approvals, and event performance at a glance.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🆓</div><h4>Free Events Access</h4><p>All non-academic events like galas and parties are completely free — no hidden charges.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🎓</div><h4>Academic Growth</h4><p>Discover seminars, workshops, and trips designed to complement your academic journey.</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🤝</div><h4>Community Building</h4><p>Connect with fellow students through cultural and social events that celebrate diversity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">3 Simple Steps to Register</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:800px;margin:0 auto;" class="steps-grid">
+        <div style="text-align:center;padding:28px 20px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--gray-light);">
+          <div style="width:52px;height:52px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.4rem;">1️⃣</div>
+          <h4 style="font-family:var(--font-heading);color:var(--navy);margin-bottom:8px;">Create Account</h4>
+          <p style="font-size:0.85rem;color:var(--gray-dark);">Register with your student ID and university email address.</p>
+        </div>
+        <div style="text-align:center;padding:28px 20px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--gray-light);">
+          <div style="width:52px;height:52px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.4rem;">2️⃣</div>
+          <h4 style="font-family:var(--font-heading);color:var(--navy);margin-bottom:8px;">Browse Events</h4>
+          <p style="font-size:0.85rem;color:var(--gray-dark);">Explore academic and non-academic events and click Register.</p>
+        </div>
+        <div style="text-align:center;padding:28px 20px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--gray-light);">
+          <div style="width:52px;height:52px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.4rem;">3️⃣</div>
+          <h4 style="font-family:var(--font-heading);color:var(--navy);margin-bottom:8px;">Get Approved</h4>
+          <p style="font-size:0.85rem;color:var(--gray-dark);">Wait for admin approval and track your registration status.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end about page -->
+
+
+<!-- ======== EVENTS PAGE ======== -->
+<div id="page-events" class="page">
+  <section style="padding:100px 24px 60px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));">
+    <div class="container" style="text-align:center;">
+      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.9);">All Events</div>
+      <h2 style="font-family:var(--font-heading);font-size:2.2rem;color:white;margin:12px 0;">Upcoming University Events</h2>
+      <p style="color:rgba(255,255,255,0.65);">Browse and register for all available events</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="events-grid" id="eventsPageGrid"></div>
+    </div>
+  </section>
+</div><!-- end events page -->
+
+
+<!-- ======== STUDENT DASHBOARD ======== -->
+<div id="page-student" class="page">
+  <div style="padding:100px 24px 60px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));">
+    <div class="container" style="text-align:center;">
+      <h2 id="stuWelcome" style="font-family:var(--font-heading);font-size:2rem;color:white;margin-bottom:8px;"></h2>
+      <p id="stuInfo" style="color:rgba(255,255,255,0.65);"></p>
+      <button class="btn-outline" onclick="handleLogout()" style="margin-top:16px;">🚪 Logout</button>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="stats-row" style="max-width:600px;">
+        <div class="stat-widget">
+          <div class="stat-widget-icon blue">🗓️</div>
+          <div class="stat-widget-info"><div class="num" id="stuRegCount">0</div><div class="lbl">Total Registrations</div></div>
+        </div>
+        <div class="stat-widget">
+          <div class="stat-widget-icon gold">⏳</div>
+          <div class="stat-widget-info"><div class="num" id="stuPendingCount">0</div><div class="lbl">Pending</div></div>
+        </div>
+        <div class="stat-widget">
+          <div class="stat-widget-icon green">✅</div>
+          <div class="stat-widget-info"><div class="num" id="stuApprovedCount">0</div><div class="lbl">Approved</div></div>
+        </div>
+      </div>
+      <div class="admin-card" style="margin-top:24px;">
+        <div class="admin-card-header">
+          <h3>🗓️ My Event Registrations</h3>
+          <button class="btn-sm navy" onclick="navigate('events')">+ Browse Events</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Event</th><th>Date</th><th>Category</th><th>Fee</th><th>Status</th></tr></thead>
+            <tbody id="stuRegTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end student page -->
+
+
+<!-- ======== ADMIN DASHBOARD ======== -->
+<div id="page-admin" class="page admin-page">
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="adminAvatarLetter">A</div>
+          <div class="sidebar-user-text">
+            <strong id="adminSidebarName">Admin</strong>
+            <span id="adminSidebarRole">Super Admin</span>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <button class="sidebar-link active" data-panel="dashboard">
+          <span class="link-icon">📊</span> Dashboard
+        </button>
+        <button class="sidebar-link" data-panel="registrations">
+          <span class="link-icon">📋</span> Registrations
+          <span class="badge-count" id="pendingBadge">0</span>
+        </button>
+        <div class="sidebar-section-label">Manage</div>
+        <button class="sidebar-link" data-panel="events">
+          <span class="link-icon">🗓️</span> Events
+        </button>
+        <button class="sidebar-link" data-panel="students">
+          <span class="link-icon">👥</span> Students
+        </button>
+        <div class="sidebar-section-label">Settings</div>
+        <button class="sidebar-link" data-panel="admins">
+          <span class="link-icon">🔐</span> Admin Roles
+        </button>
+        <div style="height:1px;background:rgba(255,255,255,0.10);margin:12px 10px;"></div>
+        <button class="sidebar-link" onclick="handleLogout()" style="color:rgba(255,80,80,0.8);">
+          <span class="link-icon">🚪</span> Logout
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h2 id="adminPanelTitle">Dashboard Overview</h2>
+          <p>Bugema University – E-Ticketing Management</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn-sm navy" onclick="openAddEvent()">➕ Add Event</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD PANEL -->
+      <div id="panel-dashboard" class="admin-panel active">
+        <div class="stats-row">
+          <div class  ="stat-widget">
+            <div class="stat-widget-icon blue">🗓️</div>
+            <div class="stat-widget-info"><div class="num" id="adTotalEvents">0</div><div class="lbl">Total Events</div></div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon gold">👥</div>
+            <div class="stat-widget-info"><div class="num" id="adTotalStudents">0</div><div class="lbl">Students</div></div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon green">📝</div>
+            <div class="stat-widget-info"><div class="num" id="adTotalRegs">0</div><div class="lbl">Registrations</div></div>
+          </div>
+          <div class="stat-widget">
+            <div class="stat-widget-icon red">⏳</div>
+            <div class="stat-widget-info"><div class="num" id="adPendingRegs">0</div><div class="lbl">Pending</div></div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3>📋 Recent Registrations</h3>
+            <button class="btn-sm navy" onclick="switchAdminPanel('registrations')">View All</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Student</th><th>Student No.</th><th>Event</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="adminRegTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGISTRATIONS PANEL -->
+      <div id="panel-registrations" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card-header"><h3>📋 All Student Registrations</h3></div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Student</th><th>Student No.</th><th>Event</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="adminRegTable2"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENTS PANEL -->
+      <div id="panel-events" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3>🗓️ All Events</h3>
+            <button class="btn-sm gold" onclick="openAddEvent()">➕ Add Event</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Event</th><th>Date</th><th>Type</th><th>Category</th><th>Fee</th><th>Registrations</th><th>Actions</th></tr></thead>
+              <tbody id="adminEventsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENTS PANEL -->
+      <div id="panel-students" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card-header"><h3>👥 Student Directory</h3></div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Student No.</th><th>Program</th><th>Events</th></tr></thead>
+              <tbody id="adminStudentsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMINS PANEL -->
+      <div id="panel-admins" class="admin-panel">
+        <div class="admin-card" style="margin-bottom:24px;">
+          <div class="admin-card-header"><h3>🔐 Current Admins</h3></div>
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Added</th><th>Action</th></tr></thead>
+              <tbody id="adminsTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3>➕ Add New Admin</h3></div>
+          <div style="padding:24px;">
+            <form id="addAdminForm">
+              <div class="form-row">
+                <div class="form-group"><label>Full Name</label><input id="newAdminName" type="text" required placeholder="Dr. John Doe"></div>
+                <div class="form-group"><label>Email Address</label><input id="newAdminEmail" type="email" required placeholder="admin@bugema.ac.ug"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Password</label><input id="newAdminPassword" type="password" required placeholder="Secure password"></div>
+                <div class="form-group"><label>Role</label>
+                  <select id="newAdminRole">
+                    <option>Event Coordinator</option>
+                    <option>Student Affairs Officer</option>
+                    <option>Super Admin</option>
+                    <option>Faculty Administrator</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn-sm navy" style="padding:10px 24px;">➕ Add Admin</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div><!-- end admin page -->
+
+</div><!-- end pages wrapper -->
+
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="footer-container">
+    <div>
+      <div class="footer-brand">
+        <img src="data:image/jpeg;base64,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" alt="BU" class="footer-logo">
+        <div class="footer-brand-text">
+          <div class="brand-main">BU E-Ticketing Portal</div>
+          <div class="brand-sub">Bugema University</div>
+        </div>
+      </div>
+      <p class="footer-desc">The official digital platform for student event registration at Bugema University. Excellence in Service since 1948.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="navigate('home')">🏠 Home</a></li>
+        <li><a href="#" onclick="navigate('about')">📖 About</a></li>
+        <li><a href="#" onclick="navigate('events')">🗓️ Events</a></li>
+        <li><a href="#" onclick="document.getElementById('contact-section').scrollIntoView({behavior:'smooth'});navigate('home')">📬 Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Events</h4>
+      <ul>
+        <li><a href="#">🎓 Academic Events</a></li>
+        <li><a href="#">🎊 Non-Academic Events</a></li>
+        <li><a href="#">🆓 Free Events</a></li>
+        <li><a href="#" onclick="openAuthModal()">🔐 Login / Register</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 Bugema University. All rights reserved.</span>
+    <span>Built with ❤️ for student engagement | <a href="#">Privacy Policy</a></span>
+  </div>
+</footer>
+
+<!-- ======== MODALS ======== -->
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>👤 Student Portal</h3>
+      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    </div>
+    <div style="border-bottom:2px solid var(--gray-light);display:flex;">
+      <button class="auth-tab active" data-tab="login">🔐 Login</button>
+      <button class="auth-tab" data-tab="register">✍️ Register</button>
+    </div>
+    <div class="auth-form-body">
+      <!-- LOGIN -->
+      <form class="auth-form active" id="form-login">
+        <div class="form-group"><label>Email Address</label><input id="loginEmail" type="email" placeholder="your@email.com" required></div>
+        <div class="form-group"><label>Password</label><input id="loginPassword" type="password" placeholder="Your password" required></div>
+        <button type="submit" class="btn-auth">🔐 Login to Account</button>
+        <div class="auth-divider">or</div>
+        <p style="text-align:center;font-size:0.85rem;color:var(--gray-dark);">New student? <a href="#" onclick="switchAuthTab('register')" style="color:var(--navy-light);font-weight:700;">Create an account →</a></p>
+      </form>
+      <!-- REGISTER -->
+      <form class="auth-form" id="form-register">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input id="regName" type="text" placeholder="John Doe" required></div>
+          <div class="form-group"><label>Student ID</label><input id="regStudentId" type="text" placeholder="e.g. BU2024001" required></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input id="regEmail" type="email" placeholder="your@email.com" required></div>
+        <div class="form-group"><label>Programme</label>
+          <select id="regProgram" required>
+            <option value="">Select your programme</option>
+            <option>Bachelor of Business Administration</option>
+            <option>Bachelor of Science in Computer Science</option>
+            <option>Bachelor of Education</option>
+            <option>Bachelor of Public Health</option>
+            <option>Bachelor of Theology</option>
+            <option>Bachelor of Science in Nursing</option>
+            <option>Master of Business Administration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Password</label><input id="regPassword" type="password" placeholder="Create a strong password" required></div>
+        <button type="submit" class="btn-auth">✅ Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminLoginModal">
+  <div class="modal">
+    <div class="modal-header" style="background:var(--navy-mid);">
+      <h3>⚙️ Admin Login</h3>
+      <button class="modal-close" onclick="closeAdminLogin()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:rgba(201,162,39,0.10);border:1px solid rgba(201,162,39,0.30);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:18px;">
+        <p style="font-size:0.83rem;color:#8a6800;">🔑 <strong>Demo Admin:</strong> admin@bugema.ac.ug / admin123</p>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-group"><label>Admin Email</label><input id="adminEmail" type="email" placeholder="admin@bugema.ac.ug" required></div>
+        <div class="form-group"><label>Password</label><input id="adminPassword" type="password" placeholder="Admin password" required></div>
+        <button type="submit" class="btn-auth" style="background:var(--navy-mid);">⚙️ Login as Admin</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTRATION MODAL -->
+<div class="modal-overlay" id="registrationModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="regModalTitle">Register for Event</h3>
+      <button class="modal-close" onclick="closeRegistrationModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="regModalEventInfo"></div>
+      <form id="registrationForm">
+        <input type="hidden" id="regModalEventId">
+        <div class="form-group"><label>Additional Notes (Optional)</label><textarea id="regModalNotes" placeholder="Any special requirements or questions?"></textarea></div>
+        <button type="submit" class="btn-auth">✅ Submit Registration</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT MODAL (Admin) -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal" style="max-width:580px;">
+    <div class="modal-header">
+      <h3 id="eventModalTitle">Add Event</h3>
+      <button class="modal-close" onclick="closeEventModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="eventForm">
+        <input type="hidden" id="eventIdField">
+        <div class="form-row">
+          <div class="form-group" style="grid-column:1/-1;"><label>Event Title</label><input id="evTitle" type="text" required placeholder="Event name"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Category</label>
+            <select id="evCategory" required>
+              <option value="academic">Academic</option>
+              <option value="non-academic">Non-Academic</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Type</label><input id="evType" type="text" required placeholder="e.g. Seminar, Workshop"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Date</label><input id="evDate" type="date" required></div>
+          <div class="form-group"><label>Time</label><input id="evTime" type="text" required placeholder="e.g. 9:00 AM"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Venue</label><input id="evVenue" type="text" required placeholder="e.g. Main Hall"></div>
+          <div class="form-group"><label>Fee (UGX, 0 = Free)</label><input id="evPrice" type="number" min="0" value="0" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Icon (Emoji)</label><input id="evIcon" type="text" placeholder="e.g. 🎓" maxlength="4"></div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="evDesc" required placeholder="Event description..."></textarea></div>
+        <button type="submit" class="btn-auth">💾 Save Event</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="abdi.js"></script>
+<script>
+// Admin sidebar badge
+const origRender = renderAdminDashboard;
+renderAdminDashboard = function() {
+  origRender();
+  const pending = store.registrations.filter(r => r.status === 'pending').length;
+  const badge = document.getElementById('pendingBadge');
+  if (badge) badge.textContent = pending;
+
+  // Sync reg table in panel-registrations
+  const tbody2 = document.getElementById('adminRegTable2');
+  const tbody1 = document.getElementById('adminRegTable');
+  if (tbody2 && tbody1) tbody2.innerHTML = tbody1.innerHTML;
+
+  // Admin sidebar info
+  if (store.currentUser?.isAdmin) {
+    const nameEl = document.getElementById('adminSidebarName');
+    const roleEl = document.getElementById('adminSidebarRole');
+    const avatarEl = document.getElementById('adminAvatarLetter');
+    if (nameEl) nameEl.textContent = store.currentUser.name;
+    if (roleEl) roleEl.textContent = store.currentUser.role;
+    if (avatarEl) avatarEl.textContent = store.currentUser.name.charAt(0);
+  }
+};
+</script>
+</body>
+</html>
